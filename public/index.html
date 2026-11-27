@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<title>Ljudbyggaren – bygg ordet du hör, svenska åk 1–3</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Svenska åk 1–3: lyssna på ett ord och bygg det med bokstäverna. Tränar sambandet mellan ljud och bokstav – korta ord, fyra ljud och två stavelser.">
+<meta name="theme-color" content="#FBF7EF">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="startskarm">
+  <div class="startinre">
+    <div id="startkotte" aria-hidden="true"></div>
+    <h1>Ljudbyggaren</h1>
+    <p class="starttext">Kotten säger ett ord. Lyssna och bygg ordet med bokstäverna – en bokstav i taget. Tryck på örat om du vill höra ordet igen. Rätt ord ger en stjärna, och fel ord kostar ingenting: du får höra igen och prova på nytt.</p>
+    <button id="spela" class="play" type="button">Spela</button>
+    <p class="starttext liten">Åk 1–3, svenska. En runda tar ungefär fem minuter.</p>
+    <div class="larare">
+      <h2>För dig som är vuxen</h2>
+      <p><strong>Lgr22, svenska åk 1–3:</strong> ”Gemensam och enskild läsning. Sambandet mellan ljud och bokstav. Strategier för att avkoda, förstå och tolka ord, begrepp och texter.” (SV.1-3.1.1)</p>
+      <p>Appen tränar avkodningens första steg: att höra hur ett ord är uppbyggt av ljud och att välja rätt bokstav för varje ljud, i rätt ordning. Nivå 1 tar korta ljudenliga ord (sol, bil, mat). Nivå 2 tar fyra ljud med två konsonanter i rad (fisk, blom, sten). Nivå 3 tar tvåstaviga ord (kanin, banan, fågel), där eleven måste hålla fler ljud i minnet.</p>
+      <p>Brickorna innehåller alltid två lockbeten – bokstäver som ser ut eller låter som en av ordets bokstäver (b och d, m och n, u och n). Ordet sägs i sin helhet, aldrig bokstav för bokstav, så eleven får göra ljudanalysen själv. Efter två försök pulserar nästa rätta bokstav.</p>
+      <p>Alla ord är vanliga svenska ord som barn i åk 1–3 känner igen. Rösterna är inlästa på svenska och varje mening som sägs står också skriven, så appen fungerar med ljudet avstängt. Inga konton, ingen reklam, inga länkar ut.</p>
+    </div>
+  </div>
+</div>
+
+<header id="hud" hidden>
+  <div id="hudVanster">
+    <button id="nivaKnapp" type="button" aria-label="Byt nivå">Nivå 1</button>
+    <span class="stjarna" aria-hidden="true">★</span><span id="stjarnText" aria-label="stjärnor i denna nivå">0</span>
+  </div>
+  <div id="prickar" aria-hidden="true"></div>
+  <button id="ljud" type="button" aria-label="Stäng av ljudet" aria-pressed="true">🔊</button>
+</header>
+
+<main id="spel" hidden>
+  <div id="horrad">
+    <button id="hor" type="button" aria-label="Hör ordet igen">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <path d="M12 26 h10 l12 -10 v32 l-12 -10 h-10 z" fill="#1F6FB2"/>
+        <path d="M42 24 q7 8 0 16" stroke="#1F6FB2" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path d="M49 18 q12 14 0 28" stroke="#4C93CC" stroke-width="4" fill="none" stroke-linecap="round"/>
+      </svg>
+    </button>
+    <p id="uppmaning">Lyssna och bygg ordet.</p>
+  </div>
+  <div id="slots" role="group" aria-label="Ordet du bygger"></div>
+  <div id="bricklada" role="group" aria-label="Bokstäver"></div>
+  <p id="svarText" aria-live="polite"></p>
+</main>
+
+<div id="ruta" hidden>
+  <div class="ruteinre">
+    <div id="rutaKotte" aria-hidden="true"></div>
+    <p id="rutaText"></p>
+    <div id="rutaSiffra"></div>
+    <button id="rutaKnapp" type="button" aria-label="Fortsätt">↻</button>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="ljud/lines.js"></script>
+<script src="ljud/rosten.js"></script>
+<script src="app.js"></script>
+<script src="https://www.skolappar.com/kotten.js" defer></script>
+</body>
+</html>
