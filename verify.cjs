@@ -71,7 +71,7 @@ kolla('alla röstfiler finns som mp3', Object.values(ROST).every(id => mp3.inclu
 kolla('inga oanvända mp3', Object.keys(ROST).length === mp3.length, Object.keys(ROST).length + '/' + mp3.length);
 
 const app = fs.readFileSync(path.join(__dirname, 'public/app.js'), 'utf8');
-kolla('mp3 provas före talsyntesen', app.indexOf('__rost') > -1 && app.indexOf('__rost') < app.indexOf('speechSynthesis'));
+kolla('ingen talsyntes i appen (bara inspelade repliker)', !app.includes('speechSynthesis'));
 
 console.log(`${n} kontroller, ${fel} fel`);
 process.exit(fel ? 1 : 0);

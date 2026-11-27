@@ -52,15 +52,7 @@
 
   function tala(text) {
     if (!S.ljud || !text) return;
-    try {
-      if (window.__rost && window.__rost(text)) return;
-      if ('speechSynthesis' in window) {
-        var u = new SpeechSynthesisUtterance(text);
-        u.lang = 'sv-SE';
-        u.rate = 0.9;
-        window.speechSynthesis.speak(u);
-      }
-    } catch (e) {}
+    try { if (window.__rost) window.__rost(text); } catch (e) {}
   }
 
   /* ---------------- Kotten ---------------- */
