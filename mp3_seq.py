@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""mp3_seq.py – tålmodig, sekventiell röstgenerering (edge-tts rate-limitar vid ~6 anrop)."""
+"""mp3_seq.py – tålmodig, sekventiell röstgenerering (en i taget)."""
 import hashlib, json, os, subprocess, time
+
+from omni import speak  # Shipholm's voice omni; needs SHIPHOLM_API_KEY
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 LJUD = os.path.join(HERE, "public", "ljud")
 os.makedirs(LJUD, exist_ok=True)
-VOICE = "sv-SE-SofieNeural"
-RATE = "-4%"
+VOICE = "sv-SE-SofieNeural"  # the old voice's name: kept only so the file ids stay the same
 lista = json.load(open(os.path.join(HERE, "stemmer.json"), encoding="utf-8"))
 
 
@@ -15,14 +16,8 @@ def synth(text):
     path = os.path.join(LJUD, fid + ".mp3")
     if os.path.exists(path) and os.path.getsize(path) > 400:
         return fid
-    for försök in range(12):
-        p = subprocess.run(["edge-tts", "--text", text, "--voice", VOICE, "--rate", RATE,
-                            "--write-media", path], capture_output=True, text=True, timeout=90)
-        if p.returncode == 0 and os.path.exists(path) and os.path.getsize(path) > 400:
-            return fid
-        if os.path.exists(path):
-            os.remove(path)
-        time.sleep(8 + försök * 4)
+    if speak(text, path):
+        return fid
     return None
 
 
